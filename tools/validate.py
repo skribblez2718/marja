@@ -55,9 +55,6 @@ PROSE_PATH = re.compile(
     r"(?:apps|scripts|packages)/(?:[\w.-]+/)*(?:[\w.-]+\.\w+|[\w.-]+/)|"
     r"(?:[\w.-]+/)*[\w.-]+\.(?:mdx|md)\b)"
 )
-HISTORY_PAIR = re.compile(
-    r"^  - `(docs/agents/security/[^`]+\.md)` → `(docs/agents/security/[^`]+\.md)`$"
-)
 
 SHA256 = re.compile(r"[0-9a-f]{64}")
 NONPORTABLE = re.compile(r'[<>:"\\|?*\x00-\x1f]|[ .]$')
@@ -350,30 +347,18 @@ class Validator:
                     self.error(path, f"missing fragment: {dest!r}")
 
     def check_prose(self) -> None:
-        history = self.corpus / "assurance/acceptance/module-acceptance-records.md"
         for path, text in self.pages.items():
             if PRIVATE_PATH.search(WEB_URL.sub("", text)):
                 self.error(path, "nonportable filesystem path in prose or example")
             if not path.is_relative_to(self.corpus):
                 continue
-            record_history = False
             for number, line in enumerate(text.splitlines(), 1):
-                if path == history:
-                    if line.startswith(
-                        "- **Second-stage path history (packet membership unchanged):**"
-                    ):
-                        record_history = True
-                    elif not line.startswith("  - "):
-                        record_history = False
-                previous = HISTORY_PAIR.fullmatch(line) if record_history else None
                 # URLs and link destinations are checked separately. Audit bare paths and code spans.
                 bare = WEB_URL.sub(
                     "", HTML_LINK.sub("", DEFINITION.sub("", INLINE.sub("]", line)))
                 )
                 for match in PROSE_PATH.finditer(bare):
                     target = match[0].rstrip(".")
-                    if previous and target == previous[1]:
-                        continue  # Only the old operand of a marked historical pair may be absent.
                     if target.startswith(CORPUS_PATH.as_posix() + "/"):
                         target = target.removeprefix(CORPUS_PATH.as_posix() + "/")
                         base = self.corpus
@@ -470,15 +455,8 @@ class Validator:
     def check_setup(self) -> None:
         shim = self.root / "CLAUDE.md"
         text = self.pages.get(shim, "")
-        lines = [line for line in text.splitlines() if line.strip()]
-        if (
-            len(lines) != 2
-            or "<!--" in text
-            or not H1.fullmatch(lines[0])
-            or route_target(lines[1]) != "AGENTS.md"
-            or list(link_destinations(markdown_body("\n".join(lines)))) != ["AGENTS.md"]
-        ):
-            self.error(shim, "expected one H1 and one triggered Markdown route to AGENTS.md")
+        if text.strip() != "@AGENTS.md":
+            self.error(shim, "expected the bare @AGENTS.md import")
 
         wrapper = self.root / CLAUDE_WRAPPER
         if wrapper not in self.files or set(wrapper.parent.iterdir()) != {wrapper}:

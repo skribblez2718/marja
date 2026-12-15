@@ -30,4 +30,4 @@ The object admission, activation, revocation, and reassessment rows moved to [AI
 
 ## Review rule
 
-A family is defensively complete only when its finding or module record links concrete owners and evidence for all nine concerns. This register may expose a missing concern; it cannot approve an exception, close a finding, prove deployment, or substitute for a fresh retest.
+A family is defensively complete only when its remediation record links concrete owners and evidence for all nine concerns. This register may expose a missing concern; it cannot approve an exception, close a finding, prove deployment, or substitute for a fresh retest.

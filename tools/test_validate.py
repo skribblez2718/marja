@@ -31,7 +31,7 @@ class ValidationTests(unittest.TestCase):
             "AGENTS.md", "# Root\n\n- [Index](docs/agents/AGENTS.md): READ WHEN editing — guidance.\n"
         )
         self.put(
-            "CLAUDE.md", "# Claude\n\n- [Root](AGENTS.md): MUST READ FOR project work — guidance.\n"
+            "CLAUDE.md", "@AGENTS.md\n"
         )
         self.put("README.md", "# README\n")
         self.put("docs/humans/index.md", "# Docs\n")
@@ -270,18 +270,19 @@ class ValidationTests(unittest.TestCase):
             "missing invocation form",
         )
 
-    def test_claude_shim_requires_only_a_triggered_route_to_root(self) -> None:
-        route = "- [Root](AGENTS.md): READ WHEN editing — guidance."
+    def test_claude_shim_requires_bare_import(self) -> None:
         for body in (
-            "@AGENTS.md",
-            "# Claude\n\n- [Root](AGENTS.md)",
-            "# Claude\n\n" + route.replace("AGENTS.md", "docs/agents/AGENTS.md"),
-            "# Claude\n\n" + route + "\n" + route,
-            "# Claude <!--\n\n" + route,
+            "# Claude\n\n- [Root](AGENTS.md): MUST READ FOR project work — guidance.",
+            "`@AGENTS.md`",
+            "```markdown\n@AGENTS.md\n```",
+            "@docs/agents/AGENTS.md",
+            "@AGENTS.md\n@AGENTS.md",
+            "<!-- @AGENTS.md -->",
+            "",
         ):
             with self.subTest(body=body):
                 self.put("CLAUDE.md", body + "\n")
-                self.rejects("expected one H1 and one triggered Markdown route to AGENTS.md")
+                self.rejects("expected the bare @AGENTS.md import")
 
     def test_root_requires_a_triggered_direct_route(self) -> None:
         for entry in (
@@ -294,17 +295,16 @@ class ValidationTests(unittest.TestCase):
                 self.put("AGENTS.md", "# Root\n\n" + entry + "\n")
                 self.rejects("one triggered route to the next-level agent index")
 
-    def test_historical_path_exception_does_not_allow_broken_successor(self) -> None:
+    def test_prose_path_pairs_check_both_destinations(self) -> None:
         self.put(
-            "docs/agents/security/assurance/acceptance/module-acceptance-records.md",
-            "# Records\n\n- **Second-stage path history (packet membership unchanged):**\n"
-            "  - `docs/agents/security/old.md` → `docs/agents/security/new.md`\n",
+            "docs/agents/security/guide.md",
+            "# Guide\n\n  - `docs/agents/security/old.md` → `docs/agents/security/new.md`\n",
         )
-        check = Validator(self.corpus, True, self.expected)
-        self.assertFalse(check.run())
-        diagnostics = "\n".join(check.errors)
-        self.assertNotIn("old.md", diagnostics)
-        self.assertIn("missing prose path: 'docs/agents/security/new.md'", diagnostics)
+        self.rejects(
+            "missing prose path: 'docs/agents/security/old.md'",
+            "missing prose path: 'docs/agents/security/new.md'",
+            corpus_only=True,
+        )
 
     def test_claude_wrapper_rejects_wrong_target_or_missing_trigger(self) -> None:
         for old, new in (

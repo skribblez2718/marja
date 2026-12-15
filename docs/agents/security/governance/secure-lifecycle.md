@@ -76,7 +76,7 @@ Track decision age, unresolved/blocked coverage, time to ownership, exception ag
 
 ## Lifecycle record
 
-For every material transition, record previous/new state, actor and authority, timestamp, reason, evidence references, affected versions/routes, unresolved work, and next trigger. Keep report revision history and supersession explicit. The [coverage and freshness ledger](../assurance/acceptance/coverage-and-freshness.md) supplies the closeout view; it does not replace finding details.
+For every material transition, record previous/new state, actor and authority, timestamp, reason, evidence references, affected versions/routes, unresolved work, and next trigger. Keep report revision history and supersession explicit. The [coverage and freshness ledger](../assurance/coverage/coverage-and-freshness.md) supplies the closeout view; it does not replace finding details.
 
 ## Verification
 
