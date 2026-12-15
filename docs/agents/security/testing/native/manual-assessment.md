@@ -2,7 +2,7 @@
 
 ## Packet composition and example status
 
-**Composition:** [method](../method/method.md) → [manual procedure](../method/manual-procedure.md) → [evidence](../evidence/evidence-capture.md) → [coverage](../../assurance/acceptance/coverage-and-freshness.md) → [finding report](../../findings/finding-report.md) → [remediation and retest](../../remediation/defensive-remediation.md). Domain pages select the decision and defensive owner; none of these links grants authority or proves coverage.
+**Composition:** [method](../method/method.md) → [manual procedure](../method/manual-procedure.md) → [evidence](../evidence/evidence-capture.md) → [coverage](../../assurance/coverage/coverage-and-freshness.md) → [finding report](../../findings/finding-report.md) → [remediation and retest](../../remediation/defensive-remediation.md). Domain pages select the decision and defensive owner; none of these links grants authority or proves coverage.
 
 **Example classification:** The filesystem scaffold is an **inert executable fixture**; tool-to-claim workflows are **target-specific templates**. Before execution, record the fixture owner/implementation, exact target identity, operation and observer interfaces, reset/cleanup interface, expected output class, and prerequisites; otherwise classify the case `blocked/not-run`.
 
@@ -189,6 +189,6 @@ A signature block, allocator change, restart, container, or mitigation is not th
 7. **Classify without escalation:** use exactly one canonical [experiment-result token](../../assurance/security-verification.md#evidence-states-and-reporting): `violation`, `exercised-no-violation`, `inconclusive`, `blocked/not-run`, `unknown-policy/reachability`, or `not-applicable`; stop when sufficient.
 8. **Report/remediate:** crosswalk claims, build limits, root cause, prevention through residual risk.
 9. **Retest/restore:** corrected-build evidence; original, valid, benign, interaction, delayed cases; authority retirement and fixture health; preserve history.
-10. **Set freshness:** unsupported builds, untested states, exclusions, owner, and [coverage ledger](../../assurance/acceptance/coverage-and-freshness.md). Reopen on drift, contradiction, component change, expired exception, or regression.
+10. **Set freshness:** unsupported builds, untested states, exclusions, owner, and [coverage ledger](../../assurance/coverage/coverage-and-freshness.md). Reopen on drift, contradiction, component change, expired exception, or regression.
 
 Completion means evidence supports the bounded claim and exposes material gaps—not merely that a tool was clean, a crash disappeared, or a mitigation impeded a later stage.

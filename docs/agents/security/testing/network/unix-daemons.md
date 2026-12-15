@@ -177,4 +177,4 @@ Separate NTP/chrony-monitoring/NTS-KE visibility/management/rate policy with Mod
 <a id="families"></a>
 <a id="family-sections"></a>
 
-Historical [MOD-NET-01](../../assurance/acceptance/module-acceptance-records.md): reassessment-due; no runtime certified.
+These designs do not establish runtime results.

@@ -2,13 +2,13 @@
 
 ## Packet composition and example status
 
-**Composition:** [method](../method/method.md) → [manual procedure](../method/manual-procedure.md) → [evidence](../evidence/evidence-capture.md) → [coverage](../../assurance/acceptance/coverage-and-freshness.md) → [finding report](../../findings/finding-report.md) → [remediation and retest](../../remediation/defensive-remediation.md). Domain pages select the decision and defensive owner; none of these links grants authority or proves coverage.
+**Composition:** [method](../method/method.md) → [manual procedure](../method/manual-procedure.md) → [evidence](../evidence/evidence-capture.md) → [coverage](../../assurance/coverage/coverage-and-freshness.md) → [finding report](../../findings/finding-report.md) → [remediation and retest](../../remediation/defensive-remediation.md). Domain pages select the decision and defensive owner; none of these links grants authority or proves coverage.
 
 **Example classification:** The shell/Python loopback scaffold is an **inert executable fixture**; route examples are **target-specific templates**. Before execution, record the fixture owner/implementation, exact target identity, operation and observer interfaces, reset/cleanup interface, expected output class, and prerequisites; otherwise classify the case `blocked/not-run`.
 
 ## Purpose and boundary
 
-Turn an authorized web/API question into a reproducible manual experiment. Apply the [shared method](../method/method.md), [manual procedure](../method/manual-procedure.md), [evidence capture](../evidence/evidence-capture.md), and [coverage ledger](../../assurance/acceptance/coverage-and-freshness.md); this packet grants no authority. Before requests, record sponsor, target, identities, data, destination, window, effect classes/limits, stop trigger, and recovery owner.
+Turn an authorized web/API question into a reproducible manual experiment. Apply the [shared method](../method/method.md), [manual procedure](../method/manual-procedure.md), [evidence capture](../evidence/evidence-capture.md), and [coverage ledger](../../assurance/coverage/coverage-and-freshness.md); this packet grants no authority. Before requests, record sponsor, target, identities, data, destination, window, effect classes/limits, stop trigger, and recovery owner.
 
 Prefer inspection/passive evidence. Examples are harmless fixture demonstrations, not universal APIs. They require explicit loopback synthetic fixtures and disposable credentials; never substitute production, shared, third-party, link-local, private-network, or metadata destinations. Stop on ambiguous scope, identity, baseline, observer, containment, or recovery.
 

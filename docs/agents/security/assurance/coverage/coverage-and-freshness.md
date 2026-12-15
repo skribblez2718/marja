@@ -2,7 +2,7 @@
 
 ## Applies when
 
-Use this ledger contract to record assessment coverage, accepted evidence, guidance applicability, and freshness. Link to procedures, evidence, findings, defensive owners, and repository revisions; do not copy their records or the documentation graph.
+Use this ledger contract to record assessment coverage, supporting evidence, applicability, and freshness. Link to procedures, evidence, findings, defensive owners, and relevant source or artifact revisions rather than duplicating their records.
 
 ## Orthogonal assessment fields
 
@@ -53,28 +53,13 @@ Record:
 
 Group rows only under an explicit equivalence rule covering the same decision, policy, code/configuration, state behavior, and evidence meaning. Keep variants visible when tenant, role, object, encoding, backend, workflow, platform, fixture, or version could change the result.
 
-## Guidance-module acceptance record
-
-The repository or document-management system is the durable system of record. Record:
-
-- stable module ID, current path and owned section, including both paths for a rename;
-- durable content-owner and review-authority roles, not a person's name alone;
-- reviewed repository revision or release ID; review decision, date, reviewer, evidence, limitations, and blockers;
-- scope, exclusions, supported/untested variants, and platform/protocol/provider/product/version/build constraints;
-- each consequential source's authority, title/section, applicable version, publication or revision date when available, and access date;
-- fixture ID/owner and state: `fixture-executed`, `tabletop-only`, `non-executing`, or `blocked`; fixture version/configuration, last validation date, canonical result when an experiment ran, and limitations;
-- defensive companion, example/finding references, predecessor/successor module, and reassessment triggers.
-
-A reviewed revision identifies accepted content; unexplained byte and physical-line counts do not. A digest may serve repository identity or evidence custody when another owner requires it, but this ledger does not create a parallel manifest. The documentation graph supports navigation and impact discovery; it is not the acceptance system or a substitute for source review.
-
 ## Invalidation and freshness
 
-Dates support audit but do not establish freshness.
+Dates support audit but do not establish freshness. Set an affected assessment row to `reassessment-due` when a change or new evidence could undermine its conclusion. Keep the original evidence and result; reassess applicability and repeat the affected checks as needed before relying on the conclusion again.
 
-- **Semantic:** changes to requirements, safety boundaries, owners, procedures, result interpretation, source-backed claims, supported versions, fixture behavior, exceptions, or dependencies invalidate affected acceptance. Set lifecycle to `reassessment-due` until affected review and evidence repeat.
-- **Editorial-only:** spelling, formatting, wording, or link maintenance that demonstrably preserves meaning does not invalidate substantive acceptance. Record the new revision and owner/reviewer classification while retaining the reviewed revision and evidence.
+Reassess on changes to requirements, policy, safety boundaries, ownership, procedures, interpretation, or consequential sources. Reassess when a relevant product, platform, dependency, build, configuration, route, identity, representation, observer, or fixture changes, or when fixture validation becomes stale or fails. New bypass evidence, contradictory observations, expired exceptions, reopened findings, and successor records can also change what the evidence supports.
 
-Treat uncertainty as semantic. A move or rename still requires path and routing review. Reassess on changes to an owning contract or consequential source; relevant platform, product, dependency, build, configuration, route, identity, or observer; stale or failed fixture validation; contradictory evidence or a new bypass/representation; expired exception; reopened finding; changed ownership; or accepted successor.
+Editorial changes that leave the claim and evidence intact do not by themselves make a result stale. If the effect is uncertain, reassess the affected row.
 
 ## Closeout and reconciliation
 
@@ -84,11 +69,11 @@ Material unresolved coverage prevents a completeness claim. Document or graph co
 
 The ledger must not contain live credentials, private inputs, sensitive captured content, operator-specific paths, or downstream-specific details in tracked generic guidance.
 
-## Acceptance checks
+## Ledger checks
 
 - Every row has all four fields and an exact canonical result token.
 - Owners/reviewers are durable roles; revisions, source dates, fixture state, limits, and triggers are explicit.
-- Semantic changes invalidate affected acceptance; justified editorial-only changes retain review evidence.
+- Retain prior evidence when a conclusion becomes stale or is superseded.
 - Linked findings, evidence, defense, deployment, retest, exception, residual risk, and closure remain independently owned.
 - No aggregate, exclusion, lifecycle value, graph record, byte count, or line count hides unresolved material.
 
