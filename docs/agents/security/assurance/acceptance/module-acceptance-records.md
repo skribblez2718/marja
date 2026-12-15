@@ -2,9 +2,9 @@
 
 ## Documentary scope
 
-These records apply the [guidance-module acceptance contract](coverage-and-freshness.md#guidance-module-acceptance-record). They preserve Penny’s documentary dispositions for the path sets below, substantively reviewed on **2026-12-11** and migration-reviewed on **2026-12-11** in Penny. “Current” refers to the source stage. See [Marja identities](../../provenance.md#module-identities). They do not claim runtime execution, product coverage, platform truth, provider behavior, hazard approval, or a passing experiment.
+These records apply the [guidance-module acceptance contract](coverage-and-freshness.md#guidance-module-acceptance-record). They preserve historical documentary dispositions for the exact path sets and manifest identities below. The substantive and migration reviews dated **2026-12-11** predate Marja’s standalone corpus. They are not Marja approvals or evidence about its current bytes; all eight records remain `reassessment-due`. They do not claim runtime execution, product coverage, platform truth, provider behavior, hazard approval, or a passing experiment.
 
-Each `content-manifest:sha256:<digest>` is an immutable identifier for one canonical manifest. Its bytes are the listed paths in the displayed order, each followed by two spaces, the lowercase SHA-256 digest of that file's reviewed bytes, and `LF`. The identifier is the SHA-256 digest of those manifest bytes. The exact path list and identifier replace mutable working-tree language. After this migration, each row retains its prior identifier as historical evidence and records a new current-path identity; the new identity is not substantive reassessment. The acceptance system retains the reviewed manifest bytes as evidence; this page does not create a repository-wide parallel manifest.
+Each `content-manifest:sha256:<digest>` is an immutable identifier for one canonical manifest. Its bytes are the listed paths in the displayed order, each followed by two spaces, the lowercase SHA-256 digest of that file's reviewed bytes, and `LF`. The identifier is the SHA-256 digest of those manifest bytes. The exact path list and identifier replace mutable working-tree language. Each row retains its reviewed and later path-manifest identifiers as historical evidence. Path-sensitive identities must not be rebased when the corpus is relocated. Neither a matching identity nor verification against Marja’s copy inventory renews acceptance.
 
 `accepted-with-limits` means the packet's composition, safety, evidence, reporting, and defensive handoffs were documentarily reviewed for the stated fixture state and limits. `tabletop-only` is a path-and-contract walkthrough; `non-executing` is static documentation/example review. A semantic byte change invalidates the affected identifier and sets the row to `reassessment-due`; an editorial-only change still requires a new identifier and recorded classification.
 
@@ -13,9 +13,9 @@ Each `content-manifest:sha256:<digest>` is an immutable identifier for one canon
 - **Owner/authority/date:** web-assessment content owner; security-guidance review authority; substantive review 2026-12-11; second-stage migration review 2026-12-11.
 - **Historical reviewed manifest:** `content-manifest:sha256:5473822290ff6b019eb84b196302f2fcd61cb0ec671b5f8f8384108bb0304c4d`.
 - **First-stage path-manifest identity:** `content-manifest:sha256:21d30817f90b982e3f036faa26692d3cf002f54878283aed98a8dc9989afc1df`.
-- **Second-stage current path-manifest identity:** `content-manifest:sha256:e9e1b8083920fbfe540c74f4669f33d824f478ae2c904966887555a5c6f26a6e`.
+- **Second-stage path-manifest identity:** `content-manifest:sha256:e9e1b8083920fbfe540c74f4669f33d824f478ae2c904966887555a5c6f26a6e`.
 - **Migration disposition:** `reassessment-due` — first- and second-stage path/link maintenance changed paths or final bytes; identity regeneration and path maintenance are not substantive reassessment.
-- **Exact reviewed paths:**
+- **Recorded second-stage paths:**
   - `docs/agents/security/testing/web/overview.md`
   - `docs/agents/security/testing/web/manual-assessment.md`
   - `docs/agents/security/testing/web/manual-fixture-examples.md`
@@ -27,9 +27,9 @@ Each `content-manifest:sha256:<digest>` is an immutable identifier for one canon
 - **Owner/authority/date:** network-assessment content owner; security-guidance review authority; substantive review 2026-12-11; second-stage migration review 2026-12-11.
 - **Historical reviewed manifest:** `content-manifest:sha256:cd5c1a692771e65a1b1e9e096a16250675d00336beca469c67865550f5aa77ed`.
 - **First-stage path-manifest identity:** `content-manifest:sha256:3ccc0f0be1b23d17490359d6a589777677629a881632984f2203870f25624a43`.
-- **Second-stage current path-manifest identity:** `content-manifest:sha256:3640598e7ced38c75c66fc9e1c17c47600ce5a94f566047c26f031f1850e2ae5`.
+- **Second-stage path-manifest identity:** `content-manifest:sha256:3640598e7ced38c75c66fc9e1c17c47600ce5a94f566047c26f031f1850e2ae5`.
 - **Migration disposition:** `reassessment-due` — first- and second-stage path/link maintenance changed paths or final bytes; identity regeneration and path maintenance are not substantive reassessment.
-- **Exact reviewed paths:**
+- **Recorded second-stage paths:**
   - `docs/agents/security/testing/network/overview.md`
   - `docs/agents/security/testing/network/experiment-contract.md`
   - `docs/agents/security/testing/network/manual-assessment.md`
@@ -43,9 +43,9 @@ Each `content-manifest:sha256:<digest>` is an immutable identifier for one canon
 - **Owner/authority/date:** identity-and-cloud content owner; security-guidance review authority; substantive review 2026-12-11; second-stage migration review 2026-12-11.
 - **Historical reviewed manifest:** `content-manifest:sha256:4b1d9dc9052fdc1e08eb2aff79ef841f2eaa2430d4454afb554fe3cdce247130`.
 - **First-stage path-manifest identity:** `content-manifest:sha256:69cbd6e6ba3d354e6cf5475282f7db4dcf2a3c15bee983fc280464caf7dfa749`.
-- **Second-stage current path-manifest identity:** `content-manifest:sha256:5d194e07b826430a8df699f866d947bba671588e28c00e7be60f2fc5c5df84ff`.
+- **Second-stage path-manifest identity:** `content-manifest:sha256:5d194e07b826430a8df699f866d947bba671588e28c00e7be60f2fc5c5df84ff`.
 - **Migration disposition:** `reassessment-due` — first- and second-stage path/link maintenance changed paths or final bytes; identity regeneration and path maintenance are not substantive reassessment.
-- **Exact reviewed paths:**
+- **Recorded second-stage paths:**
   - `docs/agents/security/testing/identity-cloud/manual-assessment.md`
   - `docs/agents/security/testing/identity-cloud/manual-windows-and-relay-assessment.md`
   - `docs/agents/security/testing/identity-cloud/manual-cloud-transition-assessment.md`
@@ -57,9 +57,9 @@ Each `content-manifest:sha256:<digest>` is an immutable identifier for one canon
 - **Owner/authority/date:** client-assessment content owner; security-guidance review authority; substantive review 2026-12-11; second-stage migration review 2026-12-11.
 - **Historical reviewed manifest:** `content-manifest:sha256:92d7ca97b7b100b79404eabefc3fe1eb01718768210dabb810438b60498163df`.
 - **First-stage path-manifest identity:** `content-manifest:sha256:51d41c4c839a9dd49d51a4322e8b234bc133dad4ef142a49300762f1f7e066e0`.
-- **Second-stage current path-manifest identity:** `content-manifest:sha256:3da6c030d0a4b1abe4395121b03bc5091b3188ac7efbf30fa800912de843309f`.
+- **Second-stage path-manifest identity:** `content-manifest:sha256:3da6c030d0a4b1abe4395121b03bc5091b3188ac7efbf30fa800912de843309f`.
 - **Migration disposition:** `reassessment-due` — first- and second-stage path/link maintenance changed paths or final bytes; identity regeneration and path maintenance are not substantive reassessment.
-- **Exact reviewed paths:**
+- **Recorded second-stage paths:**
   - `docs/agents/security/testing/clients/overview.md`
   - `docs/agents/security/testing/clients/platform-workflows.md`
   - `docs/agents/security/testing/clients/android-workflow.md`
@@ -74,9 +74,9 @@ Each `content-manifest:sha256:<digest>` is an immutable identifier for one canon
 - **Owner/authority/date:** native-assessment content owner; security-guidance review authority; substantive review 2026-12-11; second-stage migration review 2026-12-11.
 - **Historical reviewed manifest:** `content-manifest:sha256:836004b8e63ae01c810953421b0e4940f09da8dde8eaf82141be776d1ac676e0`.
 - **First-stage path-manifest identity:** `content-manifest:sha256:52369f639d3c2cbbad57b8a37cce239c66e55427d3f9402c6db5c1288658e13c`.
-- **Second-stage current path-manifest identity:** `content-manifest:sha256:9dcea218ca48490f3eaf25b94e511bac69b23fd6f28c2e22d4bbf79bc3153b3a`.
+- **Second-stage path-manifest identity:** `content-manifest:sha256:9dcea218ca48490f3eaf25b94e511bac69b23fd6f28c2e22d4bbf79bc3153b3a`.
 - **Migration disposition:** `reassessment-due` — first- and second-stage path/link maintenance changed paths or final bytes; identity regeneration and path maintenance are not substantive reassessment.
-- **Exact reviewed paths:**
+- **Recorded second-stage paths:**
   - `docs/agents/security/testing/native/overview.md`
   - `docs/agents/security/testing/native/manual-assessment.md`
   - `docs/agents/security/testing/native/tool-to-claim-workflows.md`
@@ -88,9 +88,9 @@ Each `content-manifest:sha256:<digest>` is an immutable identifier for one canon
 - **Owner/authority/date:** crypto-data assessment content owner; security-guidance review authority; substantive review 2026-12-11; second-stage migration review 2026-12-11.
 - **Historical reviewed manifest:** `content-manifest:sha256:875f4d4c7c15b3eccb3e3426c779d82fc0d1a6322c98dcb658b638c91c4ec5f9`.
 - **First-stage path-manifest identity:** `content-manifest:sha256:4aaa970351aede333b6717f267bab8b0631f85292dbc2fbde42c4df887793e17`.
-- **Second-stage current path-manifest identity:** `content-manifest:sha256:c65dd2dde28ee0b6916cba94925d2ea5e63729676dd6445667052e3519ebb3ce`.
+- **Second-stage path-manifest identity:** `content-manifest:sha256:c65dd2dde28ee0b6916cba94925d2ea5e63729676dd6445667052e3519ebb3ce`.
 - **Migration disposition:** `reassessment-due` — first- and second-stage path/link maintenance changed paths or final bytes; identity regeneration and path maintenance are not substantive reassessment.
-- **Exact reviewed paths:**
+- **Recorded second-stage paths:**
   - `docs/agents/security/testing/crypto-data/manual-assessment.md`
   - `docs/agents/security/testing/crypto-data/manual-protocol-and-key-assessment.md`
   - `docs/agents/security/testing/crypto-data/manual-data-privacy-ledger-and-forensic-assessment.md`
@@ -102,7 +102,7 @@ Each `content-manifest:sha256:<digest>` is an immutable identifier for one canon
 - **Owner/authority/date:** hardware-and-OT content owner; qualified-security-documentation review authority; substantive review 2026-12-11; second-stage migration review 2026-12-11.
 - **Historical reviewed manifest:** `content-manifest:sha256:c86928fad2528779bd9ba90be7edaffc53ee5996ec97c5a3f33d07402a179aa5`.
 - **First-stage path-manifest identity:** `content-manifest:sha256:f15ddf87e9839b1ddc4ae98e62c5596071336bf7fb5cc16698eb23378f169142`.
-- **Second-stage current path-manifest identity:** `content-manifest:sha256:bc9563b9c71afd09f765dc3e5de302fc8ea398acd26b0fe1cc78c858e6ada881`.
+- **Second-stage path-manifest identity:** `content-manifest:sha256:bc9563b9c71afd09f765dc3e5de302fc8ea398acd26b0fe1cc78c858e6ada881`.
 - **Migration disposition:** `reassessment-due` — first- and second-stage path/link maintenance changed paths or final bytes; identity regeneration and path maintenance are not substantive reassessment.
 - **Second-stage path history (packet membership unchanged):**
   - `docs/agents/security/testing/hardware-firmware.md` → `docs/agents/security/testing/hardware-ot/firmware.md`
@@ -112,7 +112,7 @@ Each `content-manifest:sha256:<digest>` is an immutable identifier for one canon
   - `docs/agents/security/testing/hardware-radio.md` → `docs/agents/security/testing/hardware-ot/radio.md`
   - `docs/agents/security/testing/hardware-ot.md` → `docs/agents/security/testing/hardware-ot/overview.md`
   - `docs/agents/security/testing/ot-process-safety.md` → `docs/agents/security/testing/hardware-ot/process-safety.md`
-- **Exact reviewed paths:**
+- **Recorded second-stage paths:**
   - `docs/agents/security/testing/hardware-ot/firmware.md`
   - `docs/agents/security/testing/hardware-ot/interfaces.md`
   - `docs/agents/security/testing/hardware-ot/lab.md`
@@ -128,14 +128,14 @@ Each `content-manifest:sha256:<digest>` is an immutable identifier for one canon
 - **Owner/authority/date:** AI-assessment content owner; security-guidance review authority; substantive review 2026-12-11; second-stage migration review 2026-12-11.
 - **Historical reviewed manifest:** `content-manifest:sha256:6d9f0c1e915b245ac005487dc83204a15120cf254a88380837072e8de2dff288`.
 - **First-stage path-manifest identity:** `content-manifest:sha256:7b3b40a0daa40596bfc86fc4ae58c4f4241047b365db5f496c084709d22c5075`.
-- **Second-stage current path-manifest identity:** `content-manifest:sha256:d6af3aa055f9dbf0b473056f9a513023d8b8e1c76a926afdb011a11d99fe3fe2`.
+- **Second-stage path-manifest identity:** `content-manifest:sha256:d6af3aa055f9dbf0b473056f9a513023d8b8e1c76a926afdb011a11d99fe3fe2`.
 - **Migration disposition:** `reassessment-due` — first- and second-stage path/link maintenance changed paths or final bytes; identity regeneration and path maintenance are not substantive reassessment.
 - **Second-stage path history (packet membership unchanged):**
   - `docs/agents/security/testing/ai.md` → `docs/agents/security/testing/ai/overview.md`
   - `docs/agents/security/testing/ai-assessment-families.md` → `docs/agents/security/testing/ai/assessment-families.md`
   - `docs/agents/security/testing/ai-agent-impact.md` → `docs/agents/security/testing/ai/agent-impact.md`
   - `docs/agents/security/testing/defensive-coverage-register.md` → `docs/agents/security/assurance/acceptance/defensive-coverage-register.md`
-- **Exact reviewed paths:**
+- **Recorded second-stage paths:**
   - `docs/agents/security/testing/ai/overview.md`
   - `docs/agents/security/testing/ai/assessment-families.md`
   - `docs/agents/security/testing/ai/agent-impact.md`
@@ -147,4 +147,4 @@ Each `content-manifest:sha256:<digest>` is an immutable identifier for one canon
 
 ## Reconciliation and documentary closure
 
-These terminal, limited records supersede earlier blanket `proposed`, `pending`, or `not accepted/integrated` documentation text only for the exact reviewed manifests. Case-level questions, adapters, exact-build current-source checks, runtime evidence, and active safety qualification remain prerequisites. There are no blocked documentary packet dispositions for these reviewed manifests; that is not a completeness or runtime claim.
+The historical dispositions apply only to the exact reviewed manifests. Qualified review of the current corpus is still due. Case-level questions, adapters, exact-build current-source checks, runtime evidence, and active safety qualification remain separate prerequisites.
