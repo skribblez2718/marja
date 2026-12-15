@@ -6,4 +6,3 @@
 - [Assurance](assurance/AGENTS.md): READ WHEN defining security claims, coverage, methods, or documentary acceptance — verification and acceptance contracts.
 - [Testing](testing/AGENTS.md): READ WHEN designing, conducting, or reporting authorized adversarial experiments — shared methods, evidence, and domain testing guidance.
 - [Coding](coding/AGENTS.md): MUST READ FOR every code-affecting task — secure implementation controls, coding invariants, and affected-boundary evidence.
-- [Corpus provenance](provenance.md): READ WHEN relying on inherited acceptance, relocating the corpus, or preparing redistribution — source identity, migration changes, evidence limits, and inherited license notice.

@@ -12,14 +12,27 @@ import unittest
 from validate import Validator
 
 
+WRAPPER = ".claude/skills/setup/SKILL.md"
+WRAPPER_TEXT = (
+    "---\nname: setup\ndescription: Route setup requests to the canonical skill.\n---\n\n"
+    "- [Canonical setup skill](../../../.agents/skills/setup/SKILL.md): "
+    "MUST READ FOR every setup invocation — read it in full and carry out its "
+    "instructions with the original user arguments unchanged.\n"
+)
+
+
 class ValidationTests(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.corpus = self.root / "docs/agents/security"
-        self.put("AGENTS.md", "# Root\n\n[Index](docs/agents/AGENTS.md)\n")
-        self.put("CLAUDE.md", "@AGENTS.md\n")
+        self.put(
+            "AGENTS.md", "# Root\n\n- [Index](docs/agents/AGENTS.md): READ WHEN editing — guidance.\n"
+        )
+        self.put(
+            "CLAUDE.md", "# Claude\n\n- [Root](AGENTS.md): MUST READ FOR project work — guidance.\n"
+        )
         self.put("README.md", "# README\n")
         self.put("docs/humans/index.md", "# Docs\n")
         self.put("docs/humans/setup.md", "# Setup\n")
@@ -33,18 +46,18 @@ class ValidationTests(unittest.TestCase):
         self.put(
             "docs/agents/security/AGENTS.md",
             "# Security\n\n"
-            "- [Provenance](provenance.md): READ WHEN migrating — source.\n"
+            "- [Evidence](evidence.md): READ WHEN migrating — source.\n"
             "- [Guide](guide.md): READ WHEN editing — guide.\n",
         )
-        self.put("docs/agents/security/LICENSE", "Fixture source notice\n")
+        self.put("docs/agents/security/fixture.txt", "Original fixture data\n")
         self.put(
-            "docs/agents/security/provenance.md", "# Provenance\n\n[License](LICENSE)\n"
+            "docs/agents/security/evidence.md", "# Evidence\n\n[Fixture data](fixture.txt)\n"
         )
         self.put(
             "docs/agents/security/guide.md",
             "# Guide\n\n"
             "## Heading with `code`\n\n[Self](#heading-with-code) and [source][p].\n\n"
-            "[p]: provenance.md#provenance\n",
+            "[p]: evidence.md#evidence\n",
         )
         self.put(
             ".agents/skills/setup/SKILL.md",
@@ -54,9 +67,7 @@ class ValidationTests(unittest.TestCase):
             "## Analyze and propose\n\n## Recommended layout\n\n"
             "## Integrate with an existing system\n\n## Apply, verify and recover\n",
         )
-        link = self.root / ".claude/skills/setup"
-        link.parent.mkdir(parents=True)
-        link.symlink_to("../../.agents/skills/setup", target_is_directory=True)
+        self.put(WRAPPER, WRAPPER_TEXT)
         self.expected = {
             path.relative_to(self.corpus).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted(self.corpus.rglob("*")) if path.is_file()
@@ -106,11 +117,11 @@ class ValidationTests(unittest.TestCase):
                 self.assertNotIn("route:", result.stderr)
 
     def test_changed_bytes_and_unexpected_hidden_file_fail(self) -> None:
-        self.put("docs/agents/security/LICENSE", "Different notice\n")
+        self.put("docs/agents/security/fixture.txt", "Different fixture data\n")
         self.put("docs/agents/security/__pycache__/unexpected.bin", "extra")
         for corpus_only in (False, True):
             self.rejects(
-                "LICENSE: SHA-256 mismatch", "__pycache__/unexpected.bin: unexpected inventory file",
+                "fixture.txt: SHA-256 mismatch", "__pycache__/unexpected.bin: unexpected inventory file",
                 corpus_only=corpus_only,
             )
 
@@ -121,15 +132,15 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("exact match to Marja inventory", result.stdout)
         # A target-supplied inventory cannot mask a change.
-        (copy / "LICENSE").write_bytes(b"altered\n")
+        (copy / "fixture.txt").write_bytes(b"altered\n")
         (copy / "corpus.sha256").write_text(self.pinned, encoding="utf-8")
         result = self.cli("--corpus", str(copy))
         self.assertEqual(result.returncode, 1, result)
-        self.assertIn("LICENSE: SHA-256 mismatch", result.stderr)
+        self.assertIn("fixture.txt: SHA-256 mismatch", result.stderr)
         self.assertIn("corpus.sha256: unexpected inventory file", result.stderr)
 
     def test_candidate_command_does_not_refresh_pin(self) -> None:
-        self.put("docs/agents/security/LICENSE", "Changed notice\n")
+        self.put("docs/agents/security/fixture.txt", "Changed fixture data\n")
         result = self.cli("--inventory-candidate")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotEqual(result.stdout, self.pinned)
@@ -188,7 +199,7 @@ class ValidationTests(unittest.TestCase):
     def test_missing_fragment_and_undefined_reference(self) -> None:
         self.put(
             "docs/agents/security/guide.md",
-            "# Guide\n\n[Source][x], [Missing][y].\n\n[x]: provenance.md#not-present\n",
+            "# Guide\n\n[Source][x], [Missing][y].\n\n[x]: evidence.md#not-present\n",
         )
         self.rejects("undefined link reference", "missing fragment")
 
@@ -201,7 +212,7 @@ class ValidationTests(unittest.TestCase):
         self.rejects(
             "missing direct-child route: deep/AGENTS.md",
             "not a direct-child route",
-            "missing direct-child route: provenance.md",
+            "missing direct-child route: evidence.md",
         )
 
     def test_absolute_paths_in_examples_and_links_are_rejected(self) -> None:
@@ -217,11 +228,30 @@ class ValidationTests(unittest.TestCase):
         self.put("docs/agents/security/guide.md", "# Guide\n" + "a" * 16_384)
         self.rejects("exceeds 60-line budget", "expected 1–16384 bytes")
 
-    def test_claude_link_must_be_a_real_directory_symlink(self) -> None:
-        link = self.root / ".claude/skills/setup"
-        link.unlink()
-        link.write_text("../../.agents/skills/setup", encoding="utf-8")
-        self.rejects("expected directory symlink")
+    def test_claude_wrapper_rejects_the_old_directory_symlink(self) -> None:
+        directory = (self.root / WRAPPER).parent
+        shutil.rmtree(directory)
+        directory.symlink_to("../../.agents/skills/setup", target_is_directory=True)
+        self.rejects("unexpected symlink", "expected a real setup directory")
+
+    def test_claude_wrapper_rejects_extra_entries(self) -> None:
+        directory = Path(WRAPPER).parent.as_posix()
+        for extra, is_dir in (("extra.md", False), ("empty", True), (".hidden", True), ("__pycache__", True)):
+            with self.subTest(extra=extra):
+                path = self.root / directory / extra
+                if is_dir:
+                    path.mkdir()
+                else:
+                    self.put(f"{directory}/{extra}", "# Extra\n")
+                self.rejects("expected a real setup directory containing only regular SKILL.md")
+                if is_dir:
+                    path.rmdir()
+                else:
+                    path.unlink()
+
+    def test_claude_wrapper_cannot_replace_the_canonical_skill(self) -> None:
+        (self.root / ".agents/skills/setup/SKILL.md").unlink()
+        self.rejects("missing local link target", "missing setup section")
 
     def test_corpus_symlinks_are_not_followed(self) -> None:
         (self.corpus / "outside.md").symlink_to("../project.md")
@@ -236,14 +266,33 @@ class ValidationTests(unittest.TestCase):
         )
         self.rejects(
             "portable name/description frontmatter",
-            "harness-specific substitution",
+            "harness-specific argument substitution",
             "missing invocation form",
         )
 
-    def test_claude_shim_must_import_and_root_cannot_skip_levels(self) -> None:
-        self.put("CLAUDE.md", "See AGENTS.md\n")
-        self.put("AGENTS.md", "# Root\n\n[Security](docs/agents/security/AGENTS.md)\n")
-        self.rejects("expected only the @AGENTS.md import", "next-level agent index")
+    def test_claude_shim_requires_only_a_triggered_route_to_root(self) -> None:
+        route = "- [Root](AGENTS.md): READ WHEN editing — guidance."
+        for body in (
+            "@AGENTS.md",
+            "# Claude\n\n- [Root](AGENTS.md)",
+            "# Claude\n\n" + route.replace("AGENTS.md", "docs/agents/AGENTS.md"),
+            "# Claude\n\n" + route + "\n" + route,
+            "# Claude <!--\n\n" + route,
+        ):
+            with self.subTest(body=body):
+                self.put("CLAUDE.md", body + "\n")
+                self.rejects("expected one H1 and one triggered Markdown route to AGENTS.md")
+
+    def test_root_requires_a_triggered_direct_route(self) -> None:
+        for entry in (
+            "[Index](docs/agents/AGENTS.md)",
+            "- [Security](docs/agents/security/AGENTS.md): READ WHEN editing — guidance.",
+            "```markdown\n- [Index](docs/agents/AGENTS.md): READ WHEN editing — guidance.\n```",
+            "<!--\n- [Index](docs/agents/AGENTS.md): READ WHEN editing — guidance.\n-->",
+        ):
+            with self.subTest(entry=entry):
+                self.put("AGENTS.md", "# Root\n\n" + entry + "\n")
+                self.rejects("one triggered route to the next-level agent index")
 
     def test_historical_path_exception_does_not_allow_broken_successor(self) -> None:
         self.put(
@@ -257,8 +306,24 @@ class ValidationTests(unittest.TestCase):
         self.assertNotIn("old.md", diagnostics)
         self.assertIn("missing prose path: 'docs/agents/security/new.md'", diagnostics)
 
-    def test_claude_link_cannot_walk_above_the_project(self) -> None:
-        link = self.root / ".claude/skills/setup"
-        link.unlink()
-        link.symlink_to("../../../.agents/skills/setup", target_is_directory=True)
-        self.rejects("expected directory symlink to ../../.agents/skills/setup")
+    def test_claude_wrapper_rejects_wrong_target_or_missing_trigger(self) -> None:
+        for old, new in (
+            ("../../../.agents/skills/setup/SKILL.md", "../../.agents/skills/setup/SKILL.md"),
+            ("../../../.agents/skills/setup/SKILL.md", "../../../README.md"),
+            ("MUST READ FOR every setup invocation", "See setup"),
+            ("with the original user arguments unchanged", "without any arguments"),
+        ):
+            with self.subTest(new=new):
+                self.put(WRAPPER, WRAPPER_TEXT.replace(old, new))
+                self.rejects("expected only the triggered canonical setup route")
+
+    def test_claude_wrapper_rejects_duplicated_workflow(self) -> None:
+        canonical = (self.root / ".agents/skills/setup/SKILL.md").read_text(encoding="utf-8")
+        for body in (canonical, WRAPPER_TEXT + "\n## Inputs\n\nChoose a mode.\n"):
+            with self.subTest(body=body):
+                self.put(WRAPPER, body)
+                self.rejects("expected only the triggered canonical setup route")
+
+    def test_claude_wrapper_rejects_harness_arguments_and_extra_metadata(self) -> None:
+        self.put(WRAPPER, WRAPPER_TEXT.replace("\n---", "\nmetadata: extra\n---", 1) + "$ARGUMENTS\n")
+        self.rejects("portable name/description frontmatter", "harness-specific argument substitution")

@@ -14,11 +14,14 @@ from urllib.parse import unquote, urlsplit
 CORPUS_PATH = Path("docs/agents/security")
 SOURCE_INVENTORY = Path(__file__).resolve().with_name("corpus.sha256")
 SKILL_PATH = Path(".agents/skills/setup/SKILL.md")
-CLAUDE_LINK = Path(".claude/skills/setup")
-CLAUDE_TARGET = "../../.agents/skills/setup"
+CLAUDE_WRAPPER = Path(".claude/skills/setup/SKILL.md")
+CLAUDE_WRAPPER_ROUTE = (
+    "- [Canonical setup skill](../../../.agents/skills/setup/SKILL.md): "
+    "MUST READ FOR every setup invocation — read it in full and carry out its "
+    "instructions with the original user arguments unchanged."
+)
 ROOT_BUDGET = (60, 4_096)
 PAGE_BUDGET = (250, 16_384)
-LICENSE_BUDGET = 64 * 1024
 SKILL_DESCRIPTION_LIMIT = 1_024  # Agent Skills frontmatter limit.
 REQUIRED_SECTIONS = (
     "Inputs",
@@ -27,7 +30,7 @@ REQUIRED_SECTIONS = (
     "Integrate with an existing system",
     "Apply, verify and recover",
 )
-REQUIRED_CORPUS = ("AGENTS.md", "provenance.md", "LICENSE")
+CORPUS_INDEX = "AGENTS.md"
 ROUTE = re.compile(
     r"- \[[^\[\]]+\]\(([^()\s]+)\): (?:MUST READ FOR|READ WHEN|CONSULT WHEN) "
     r"\S.*? — \S.*"
@@ -42,9 +45,6 @@ REFERENCE = re.compile(r"(?<!\\)\[([^\[\]]+)\]\[([^\[\]\n]*)\]")
 HTML_LINK = re.compile(r"<(?:a|img)\b[^>]*?\b(?:href|src)=[\"']([^\"']+)[\"']", re.I)
 ANCHOR = re.compile(r"<[a-z][^>]*?\b(?:id|name)=[\"']([^\"']+)[\"']", re.I)
 WEB_URL = re.compile(r"https?://[^\s<>`\"']+", re.I)
-PENNY_SOURCE_URL = re.compile(
-    r"https?://github\.com/skribblez2718/penny(?:[/?#]|$)", re.I
-)
 PRIVATE_PATH = re.compile(
     r"(?i)(?:/(?:home|users)/[^\s`/]+/|(?<!\w)[A-Z]:[\\/](?=[\w .])|file://|\\\\[^\s\\]+\\)"
 )
@@ -87,8 +87,8 @@ def load_inventory(data: bytes) -> dict[str, str]:
         if not separator or not SHA256.fullmatch(digest) or corpus_path(path) in inventory:
             raise ValueError(f"invalid or duplicate inventory entry: {line!r}")
         inventory[path] = digest
-    if not set(REQUIRED_CORPUS) <= inventory.keys():
-        raise ValueError("source inventory is missing required paths")
+    if CORPUS_INDEX not in inventory:
+        raise ValueError("source inventory is missing the corpus index")
     if list(inventory) != sorted(inventory):
         raise ValueError("source inventory must be sorted by path")
     return inventory
@@ -112,8 +112,6 @@ def adapted_inventory(source: bytes, expected: dict[str, str], plan: Path) -> di
     changes = data["changes"]
     if not isinstance(changes, dict) or not changes or not changes.keys() <= expected.keys():
         raise ValueError("expected nonempty changes keyed by pinned source paths")
-    if "LICENSE" in changes:
-        raise ValueError("the inherited LICENSE must be carried verbatim at LICENSE")
     result: dict[str, str] = {}
     for path, source_digest in expected.items():
         destination, digest = path, source_digest
@@ -158,6 +156,23 @@ def markdown_body(text: str, *, keep_code: bool = False) -> str:
             # Preserve backquoted prose separately for the path audit.
             lines.append(line if keep_code else re.sub(r"(`+)(.*?)\1", "", line))
     return "\n".join(lines)
+
+
+def route_target(line: str) -> str | None:
+    match = ROUTE.fullmatch(line)
+    return match[1] if match and line.count("](") == 1 else None
+
+
+def skill_body(text: str) -> str | None:
+    header = re.match(r"\A---\nname: setup\ndescription: ([^\n]+)\n---\n", text)
+    if (
+        not header
+        or not header[1].strip()
+        or len(header[1]) > SKILL_DESCRIPTION_LIMIT
+        or re.search(r"[:#]\s|[\x00-\x1f]|^[!&*{}\[\]>,|%@`'\"-]", header[1])
+    ):
+        return None
+    return text[header.end():]
 
 
 def link_destinations(text: str) -> Iterator[str]:
@@ -219,8 +234,7 @@ class Validator:
                 if stat.S_ISLNK(mode):
                     if name in dirs:
                         dirs.remove(name)
-                    if self.corpus_only or path != self.root / CLAUDE_LINK:
-                        self.error(path, "unexpected symlink (not followed)")
+                    self.error(path, "unexpected symlink (not followed)")
                 elif stat.S_ISREG(mode):
                     self.files.add(path)
                 elif not stat.S_ISDIR(mode):
@@ -318,10 +332,6 @@ class Validator:
                     self.error(path, f"invalid link: {dest!r}")
                     continue
                 if url.scheme.lower() in {"https", "http"} and url.hostname:
-                    if path.is_relative_to(self.corpus) and PENNY_SOURCE_URL.match(
-                        dest
-                    ):
-                        self.error(path, f"link depends on Penny repository: {dest!r}")
                     continue
                 if url.scheme or url.netloc:
                     self.error(path, f"unsupported or nonportable link: {dest!r}")
@@ -346,8 +356,6 @@ class Validator:
                 self.error(path, "nonportable filesystem path in prose or example")
             if not path.is_relative_to(self.corpus):
                 continue
-            if PENNY_SOURCE_URL.search(text):
-                self.error(path, "Penny repository reference in corpus prose")
             record_history = False
             for number, line in enumerate(text.splitlines(), 1):
                 if path == history:
@@ -418,9 +426,9 @@ class Validator:
                 self.error(index, "index must start with one H1")
             actual = []
             for line in lines[1:]:
-                route = ROUTE.fullmatch(line)
-                if route and line.count("](") == 1:
-                    actual.append(route[1])
+                target = route_target(line)
+                if target:
+                    actual.append(target)
                 else:
                     self.error(index, f"invalid one-line route: {line[:100]!r}")
             for name in sorted(children - set(actual)):
@@ -440,11 +448,16 @@ class Validator:
                 or sum(bool(H1.fullmatch(line)) for line in lines) != 1
             ):
                 self.error(root, "bootstrap must start with exactly one H1")
-            if list(link_destinations(markdown_body(text))) != [
-                "docs/agents/AGENTS.md"
-            ]:
+            index_target = "docs/agents/AGENTS.md"
+            visible = re.sub(r"<!--.*?(?:-->|\Z)", "", text, flags=re.S)
+            routes = [
+                target for line in markdown_body(visible, keep_code=True).splitlines()
+                if (target := route_target(line)) is not None
+            ]
+            links = list(link_destinations(markdown_body(text)))
+            if routes != [index_target] or links != [index_target]:
                 self.error(
-                    root, "bootstrap must link only to the next-level agent index, once"
+                    root, "bootstrap must have one triggered route to the next-level agent index and no other links"
                 )
             for page in self.pages:
                 if (
@@ -456,32 +469,38 @@ class Validator:
 
     def check_setup(self) -> None:
         shim = self.root / "CLAUDE.md"
-        if self.pages.get(shim, "").strip() != "@AGENTS.md":
-            self.error(shim, "expected only the @AGENTS.md import")
-        skill = self.root / SKILL_PATH
-        link = self.root / CLAUDE_LINK
-        if not link.is_symlink() or os.readlink(link) != CLAUDE_TARGET:
-            self.error(link, f"expected directory symlink to {CLAUDE_TARGET}")
-        elif (
-            not link.is_dir()
-            or (link / "SKILL.md").resolve() != skill
-            or skill not in self.files
-        ):
-            self.error(link, "symlink must resolve to the canonical setup skill")
-        text = self.pages.get(skill, "")
-        header = re.match(r"\A---\nname: setup\ndescription: ([^\n]+)\n---\n", text)
+        text = self.pages.get(shim, "")
+        lines = [line for line in text.splitlines() if line.strip()]
         if (
-            not header
-            or not header[1].strip()
-            or len(header[1]) > SKILL_DESCRIPTION_LIMIT
-            or re.search(r"[:#]\s|[\x00-\x1f]|^[!&*{}\[\]>,|%@`'\"-]", header[1])
+            len(lines) != 2
+            or "<!--" in text
+            or not H1.fullmatch(lines[0])
+            or route_target(lines[1]) != "AGENTS.md"
+            or list(link_destinations(markdown_body("\n".join(lines)))) != ["AGENTS.md"]
         ):
+            self.error(shim, "expected one H1 and one triggered Markdown route to AGENTS.md")
+
+        wrapper = self.root / CLAUDE_WRAPPER
+        if wrapper not in self.files or set(wrapper.parent.iterdir()) != {wrapper}:
             self.error(
-                skill,
-                "expected portable name/description frontmatter with plain-text description",
+                wrapper.parent, "expected a real setup directory containing only regular SKILL.md"
             )
-        if re.search(r"\$(?:ARGUMENTS\b|\d)|\bmetadata\.penny\b", text):
-            self.error(skill, "harness-specific substitution or Penny engine syntax")
+
+        skill = self.root / SKILL_PATH
+        for path in (skill, wrapper):
+            text = self.pages.get(path, "")
+            body = skill_body(text)
+            if body is None:
+                self.error(
+                    path, "expected portable name/description frontmatter with plain-text description"
+                )
+            if re.search(r"\$(?:ARGUMENTS\b|\d)", text):
+                self.error(path, "harness-specific argument substitution")
+            if path == wrapper and body is not None and body.strip("\n") != CLAUDE_WRAPPER_ROUTE:
+                self.error(
+                    path, "expected only the triggered canonical setup route with unchanged argument forwarding"
+                )
+        text = self.pages.get(skill, "")
         for section in REQUIRED_SECTIONS:
             if f"## {section}" not in text.splitlines():
                 self.error(skill, f"missing setup section: {section}")
@@ -497,7 +516,7 @@ class Validator:
         if not inventory_candidate:
             self.check_inventory()
         self.collect_pages()
-        required = [self.corpus / name for name in REQUIRED_CORPUS]
+        required = [self.corpus / CORPUS_INDEX]
         if not self.corpus_only:
             required.extend(
                 self.root / name
@@ -512,7 +531,6 @@ class Validator:
         for path in required:
             if path not in self.files:
                 self.error(path, "missing required file")
-        self.read(self.corpus / "LICENSE", LICENSE_BUDGET)
         self.check_routes()
         self.check_links()
         self.check_prose()
