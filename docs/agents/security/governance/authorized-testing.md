@@ -4,7 +4,7 @@
 
 An authorized task tests a system for security issues: adversarial review of code you are changing, a scoped security test of your own or contractually authorized system, verification that a reported issue is real, or regression testing of a fix. Also applies when third-party security findings or technique references arrive and must be turned into verified conclusions and fixes.
 
-Read the [security verification baseline](../assurance/security-verification.md) first; this guide owns engagement sponsorship and finding-to-fix handling. The [shared method](../testing/method/method.md#establish-authority-and-effect-limits) owns the per-experiment authorization and effect record; the baseline owns evidence states. Use the canonical [finding report](../findings/finding-report.md) for the engagement envelope and ordered finding body, and the [secure lifecycle](secure-lifecycle.md) for status authority through closure.
+Read the [security verification baseline](../assurance/security-verification.md) first; this guide owns engagement sponsorship and finding-to-fix handling. The [shared method](../testing/method/method.md#establish-authority-and-effect-limits) owns the per-experiment authorization and effect record; the baseline owns evidence states. Use the canonical [finding report](../findings/finding-report.md) for the executive summary, ordered findings, and supporting records, and the [secure lifecycle](secure-lifecycle.md) for status authority through closure.
 
 ## Security properties
 

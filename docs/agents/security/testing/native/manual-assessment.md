@@ -161,7 +161,7 @@ Release strings and upstream resemblance are insufficient. Do not load modules, 
 - **Bounded impact → Committed/Downstream:** independent protected-state or owned-destination effect; report only the named consequence.
 - **Restoration/retest → Restored/new bundle:** cleanup/baseline, corrected build, original and benign cases; claim only restoration or the exercised correction.
 
-Keep signal, cause, authority, and consequence separate. Put build and blocked variants in the envelope; claim limits/alternatives in the description; fixture interaction in reproduction; transformations and first authoritative operation in source-to-sink; and correction, deployment, retest, and residual risk in remediation. A crash remains a signal until corruption is independently established.
+Keep signal, cause, authority, and consequence separate. Put build and blocked variants in Application Issue and the coverage record; claim limits/alternatives in the description; fixture interaction in reproduction; transformations and first authoritative operation in source-to-sink; and correction, deployment, retest, and residual risk in remediation. A crash remains a signal until corruption is independently established.
 
 ## Defensive remediation map
 

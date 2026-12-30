@@ -6,12 +6,12 @@ Triaging observations, interpreting code or behavior, designing experiments, com
 
 ## Four distinct concepts
 
-| Concept | Meaning | Evidence and claim boundary |
-| --- | --- | --- |
-| Lead | An unverified clue, anomaly, candidate surface or applicability signal worth investigating. | Record the actual observation, provenance and falsifiable question. It does not establish a security failure. |
-| Weakness | An abstract defect pattern in implementation or design, often described by a CWE. | Distinguish the general pattern from a suspected or demonstrated instance. Naming a CWE does not prove a reachable defect in the target. |
-| Vulnerability | A specific evidenced instance that violates an independently established security policy in an identified implementation, configuration or environment. | Bind the violated decision and supported consequence to the exercised or inspected context and preconditions. A CVE is neither required nor sufficient evidence. |
-| Gadget | Existing code or logic usable as a capability building block in a particular context. | Establish presence, trigger/reachability, input influence, effective authority and harmless effect separately to the extent claimed. Presence alone proves neither a vulnerability nor a usable chain. |
+| Concept       | Meaning                                                                                                                                                 | Evidence and claim boundary                                                                                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Lead          | An unverified clue, anomaly, candidate surface or applicability signal worth investigating.                                                             | Record the actual observation, provenance and falsifiable question. It does not establish a security failure.                                                                                          |
+| Weakness      | An abstract defect pattern in implementation or design, often described by a CWE.                                                                       | Distinguish the general pattern from a suspected or demonstrated instance. Naming a CWE does not prove a reachable defect in the target.                                                               |
+| Vulnerability | A specific evidenced instance that violates an independently established security policy in an identified implementation, configuration or environment. | Bind the violated decision and supported consequence to the exercised or inspected context and preconditions. A CVE is neither required nor sufficient evidence.                                       |
+| Gadget        | Existing code or logic usable as a capability building block in a particular context.                                                                   | Establish presence, trigger/reachability, input influence, effective authority and harmless effect separately to the extent claimed. Presence alone proves neither a vulnerability nor a usable chain. |
 
 These are not a mandatory linear sequence or interchangeable lifecycle states. A vulnerability can be established without a gadget; several gadgets can contribute to a chain. A gadget is often legitimate functionality rather than a defect. Its unsafe exposure can contain a separate vulnerability: identify that failed decision independently instead of declaring every such capability harmless or every gadget a bug.
 
@@ -55,7 +55,7 @@ Record the current classification and claim ceiling, exact missing evidence, why
 
 Only a specific vulnerability whose evidence survives the confirmation gate receives vulnerability true-positive credit. Track correctly observed informational behavior separately. Leads, abstract weakness hypotheses, candidate gadgets and incomplete chains may have investigative value but receive no confirmed-vulnerability credit. Unknown or absent evidence does not automatically make them false positives.
 
-Follow the [report envelope and eight ordered finding sections](../../findings/finding-report.md) without replacing them with this terminology. Separate evidence validity from report/CWE/CVSS/remediation completeness. A correct classification label or structural schema pass cannot substitute for independent semantic review of policy, controls, consequence, alternatives and scope.
+Follow the [executive summary and ordered finding sections](../../findings/finding-report.md) without replacing them with this terminology. Separate evidence validity from report/CWE/CVSS/remediation completeness. A correct classification label or structural schema pass cannot substitute for independent semantic review of policy, controls, consequence, alternatives and scope.
 
 ## Verification
 
