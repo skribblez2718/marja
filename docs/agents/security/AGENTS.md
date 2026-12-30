@@ -6,3 +6,4 @@
 - [Assurance](assurance/AGENTS.md): READ WHEN defining security claims, coverage, methods, or evidence limits — verification and coverage guidance.
 - [Testing](testing/AGENTS.md): READ WHEN designing, conducting, or reporting authorized adversarial experiments — shared methods, evidence, and domain testing guidance.
 - [Coding](coding/AGENTS.md): MUST READ FOR every code-affecting task — secure implementation controls, coding invariants, and affected-boundary evidence.
+- [Report writing](writing/AGENTS.md): MUST READ FOR drafting, revising, reviewing, or delivering security report material — human-centered writing and editorial review.

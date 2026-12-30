@@ -36,7 +36,7 @@ The sponsor records the authorization and effect limits required by [authorized 
 
 ### 4. Evidence and finding intake
 
-Preserve observations using [evidence capture](../testing/evidence/evidence-capture.md). Classify results using the shared evidence states. A confirmed finding receives the [report envelope and ordered body](../findings/finding-report.md), a root-cause group, affected versions/routes, technical owner, and evidence-backed CWE/CVSS review. Deduplicate by demonstrated root and correction, not matching symptoms alone.
+Preserve observations using [evidence capture](../testing/evidence/evidence-capture.md). Classify results using the shared evidence states. A confirmed finding receives the [report structure and ordered findings](../findings/finding-report.md), a root-cause group, affected versions/routes, technical owner, and evidence-backed CWE/CVSS review. Deduplicate by demonstrated root and correction, not matching symptoms alone.
 
 ### 5. Triage and prioritization
 
