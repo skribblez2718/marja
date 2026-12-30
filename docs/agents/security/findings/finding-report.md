@@ -4,6 +4,8 @@
 
 Use this contract to record an authorized security assessment or a finding that may enter remediation. [Authorized testing](../governance/authorized-testing.md) owns engagement authorization and coordination; [the shared method](../testing/method/method.md) owns the experiment; [evidence capture](../testing/evidence/evidence-capture.md) owns retained observations. A scanner alert, advisory match, anomaly, or unverified hypothesis is not yet a finding.
 
+Apply [classification and proof](../testing/method/classification-and-proof.md): distinguish leads, abstract weaknesses, specific confirmed vulnerabilities and gadgets. Confirmed vulnerability claims must survive its falsifiable confirmation gate. Preserve the experiment, independent policy/effect, resolved alternatives and claim ceiling; a label, CWE/CVE, gadget presence or structural report check is not proof.
+
 ## Report envelope
 
 Record this material before the finding body. Keep unknown values explicit rather than omitting fields that affect interpretation.
@@ -16,6 +18,8 @@ Record this material before the finding body. Keep unknown values explicit rathe
 - **Evidence custody:** evidence references, acquisition times, observer identities, hashes where useful, redactions, retention/access limits, and the separate production-safe PoC record.
 
 CVSS communicates technical severity under stated conditions. Record business priority, deadline, exposure, asset importance, regulatory obligations, and exception decisions separately.
+
+Keep lead/weakness/gadget records and incomplete chains in a visible pending appendix, with classification and review disposition separate from evidence and lifecycle states. Mark **Needs human testing** when safe proof is insufficient, naming missing evidence, the next discriminating check, authority/fixture/observer needs, reviewer role and trigger. Do not count these as confirmed vulnerability true positives or automatic false positives. A confirmed narrow violation can coexist with an unproved extension. Missing CWE/CVSS or remediation qualification limits report completeness without erasing independently supported evidence.
 
 ## Finding body — required order
 

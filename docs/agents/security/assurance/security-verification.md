@@ -82,6 +82,8 @@ This section solely owns experiment-result states. Record exactly one canonical 
 
 Copy tokens exactly; other pages may reference but not rename or redefine them. Keep discovery/reachability, approved exclusions or exceptions, and record lifecycle separate. Preserve baseline exception requirements. A request rejected before its prerequisite was met is not a completed negative test. A negative finding covers only the exercised identities, states, routes, representations, inputs and observation channels, with stated discovery limits. It is not a universal absence claim.
 
+Use [classification and proof](../testing/method/classification-and-proof.md) to distinguish leads, abstract weaknesses, specific vulnerabilities and gadgets. **Needs human testing** is a separate review disposition with missing evidence, safe next check and required authority/fixture/observer; never add it to or substitute it for these result tokens. Incomplete evidence does not establish a true-positive vulnerability or automatically refute a claim.
+
 Report findings with the property/policy, environment and source/artifact/configuration
 identity, relevant versions, reproduction state and actual case evidence. Separate observed
 signals, causal interpretation, independently demonstrated impact and plausible but untested
