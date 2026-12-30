@@ -6,6 +6,8 @@ Use this method before probing, fuzzing, instrumenting, relaying, faulting, or o
 
 This page is assessment guidance, not remediation guidance and not a payload catalog. It preserves the adversarial question and enough experimental structure to prove or refute it safely.
 
+Read [classification and proof](classification-and-proof.md) when interpreting leads, weakness patterns, specific vulnerabilities or gadgets. Its confirmation gate connects the falsifiable experiment below to true-positive findings and keeps incomplete chains and human-testing dispositions separate.
+
 ## Establish authority and effect limits
 
 Before activity, record the authorized target, acting identity, data, destination, time window, rate or repetition limits, permitted state changes, excluded effects, stop trigger, and recovery owner. Reading a technique does not authorize running it. Discovery of an adjacent host, tenant, account, route, device, or downstream service does not expand scope.

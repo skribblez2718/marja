@@ -49,6 +49,14 @@ Consider only stack-supported, authorized alternatives:
 
 A schema reference is only a candidate; transport success and equal HTTP status do not establish application authority. Record generated and emitted bytes after all transformations.
 
+## Browser capability and SPA discovery
+
+Discover actual available browser tools or installed automation through the agent's supported execution interface. Prefer an isolated authorized browser context; a shell plus a functioning browser runtime is browser access even without a tool named browser. Record attempted methods, actual version/profile, observation channels and failures. Do not use unrelated personal sessions, install integrations or change persistent host trust without applicable authority.
+
+For SPAs and dynamic clients, follow normal rendered navigation and authorized authenticated workflows; observe resulting API calls, lazy routes, DOM consumers, storage, workers and asynchronous effects. An initial HTML shell, sparse metadata/schema endpoint or static crawl does not establish absent functionality or complete discovery. Separate invalid bootstrap/session/observer setup from a protected outcome.
+
+If no browser works, continue best effort using available HTTP clients, public delivered assets, approved traces and authorized source. These can settle narrower server-side decisions but cannot alone establish browser execution, actual cross-origin/cookie behavior, interaction or worker persistence. Keep browser-dependent discovery and exercise gaps explicit and use [Needs human testing](../method/classification-and-proof.md#needs-human-testing) where needed. Do not convert absent browser observation into a negative result or a complete SPA coverage claim.
+
 ## Capture and replay safely
 
 1. Capture a valid synthetic workflow and minimum headers/body. Record build, route, principal, object/state, representation, clock, tool/version, transformations, and correlation ID.
